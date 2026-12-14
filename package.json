@@ -1,0 +1,17 @@
+{
+  "name": "product-inventory-api",
+  "version": "1.0.0",
+  "description": "Product Inventory API - Backend Development Group 5 project (Express, in-memory CRUD)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
