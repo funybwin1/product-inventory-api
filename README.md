@@ -121,6 +121,7 @@ Every request has a test, so the Collection Runner shows which endpoints pass.
 | Chikezie Saturday | @funybwin1 | Everything else: `package.json`, `.gitignore`, `server.js`, `data/store.js`, `middleware/logger.js`, all files in `controllers/`, `routes/productRoutes.js`, `README.md` and the Postman collection |
 | Omoniyi Benjamin Oluwaseyi | @bennyBTT | `LICENSE` |
 | Solomon | @DreyTech61 | `middleware/validate.js` |
+|Peninah Mahalon| @Peninahmahalon |Fixed Get /products/:id - parseId middleware and req.productId bug, resolved merge conflict in routes/productRoutes.js, tested API,presentation and demo|
 
 ## Tech
 
