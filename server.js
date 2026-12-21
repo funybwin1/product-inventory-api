@@ -7,6 +7,7 @@ const app = express();
 
 app.use(logger); // log every request
 app.use(express.json()); // parse JSON bodies
+app.use('/products', productRoutes); // use product routes
 
 // Welcome route
 app.get('/', (req, res) => {
