@@ -1,138 +1,17 @@
+
+// Routes: connects each URL to its controller function.
 const express = require('express');
+const controller = require('../controllers'); // controllers/index.js
+const { validateProduct, validatePatch, parseId } = require('../middleware/validate');
+
 const router = express.Router();
 
-const store = require('../data/data/store');
-const {
-     validateProduct,
-     validatePatch,
-     parseId
- } = require('../validate');
+router.get('/', controller.getProducts); // list all (with optional filters)
+router.get('/low-stock', controller.getLowStock); // must come BEFORE '/:id'
+router.get('/:id', parseId, controller.getProduct); // read one
+router.post('/', validateProduct, controller.createProduct); // create
+router.put('/:id', parseId, validateProduct, controller.replaceProduct); // replace
+router.patch('/:id', parseId, validatePatch, controller.updateProduct); // partial edit
+router.delete('/:id', parseId, controller.deleteProduct); // remove
 
-// GET  all products
-router.get('/', (req, res) => {
-    const products = store.findAll();
-    res.status(200).json(products);
-});
-
-// GET product by ID
-router.get('/:id',parseId, (req, res) => {
-    const id = req.productId;
-
-    if (!id) {
-        return res.status(400).json({
-            message: 'Invalid product ID'
-         });
-    }
-
-    const product = store.findById(id);
-
-    if (!product) {
-        return res.status(404).json({
-            message: 'Product not found'
-        });
-    }
-
-    res.status(200).json(product);
-});
-
-// ADD a product
-router.post('/',  (req, res) => {
-    const validation = validateProduct(req.body);
-
-    if (!validation.error) {
-        return res.status(400).json({
-            message: 'Validation error',
-            details: validation.details
-
-        });
-    }
-
-    const newProduct = store.add(req.body);
-    res.status(20).json(newProduct);
-
-});
-
-    //UPDATE a product
-router.put('/:id',parseId, (req, res) => {
-    const id = req.productId;
-
-    if (!id) {
-        return res.status(400).json({
-            message: 'Invalid product ID'
-        });
-    }
-
-    const validation = validateProduct(req.body);
-
-    if (!validation.error) {
-        return res.status(400).json({
-            message: 'Validation error',
-            details: validation.details
-        });
-    }
-
-    const updatedProduct = store.update(id, req.body);
-
-    if (!updatedProduct) {
-        return res.status(404).json({
-            message: 'Product not found'
-        });
-    }
-    res.status(200).json(updatedProduct);
-});
-// PATCH a product
-router.patch('/:id',parseId, (req, res) => {
-    const id = req.productId;
-
-    if (!id) {
-        return res.status(400).json({
-            message: 'Invalid product ID'
-        });
-    }
-
-    const validation = validatePatch(req.body);
-
-    if (!validation.error) {
-        return res.status(400).json({
-            message: 'Validation error',
-            details: validation.details
-        });
-    }
-
-    const updatedProduct = store.update(id, req.body);
-
-    if (!updatedProduct) {
-        return res.status(404).json({
-            message: 'Product not found'
-        });
-    }
-
-    res.status(200).json(updatedProduct);
-});
-
-// DELETE a product
-router.delete('/:id',parseId,(req, res)=>{
-    const id =req.productId;
-
-    if(!id){
-        return res.status(400).json({
-            message:'Invalid product ID'
-        });
-    }
-
-    const deletePrduct = store.remove(id);
-
-    if(!deleteProduct){
-        return res.status(404).json({
-            message:'Product not found'
-        });
-    }
-
-    return res.status(200).json({
-        message:'Product deleted successfully',
-        product:deletedProduct
-    });
-});
-
-
-module.exports = router;
+module.exports = router; 

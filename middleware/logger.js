@@ -1,8 +1,14 @@
+
+// Custom middleware: logs every request with its status code and time taken.
 const logger = (req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
     console.log(
-        '${new Date().toISOString()} - ${req.method} ${req.originalUrl}'
+      `[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start}ms)`
     );
-    next();
+  });
+  next();
 };
 
 module.exports = logger;
+
