@@ -1,3 +1,4 @@
+// Fixed by Peninah Mahalon - GET/products/:id parseId fix
 // PUT /products/:id
 // Replaces all editable fields of a product (name, category, price, quantity).
 const store = require('../data/store');
